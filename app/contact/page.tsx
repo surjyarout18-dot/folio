@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Contact } from '@/components/sections/contact'
+import { ContactDetails } from '@/components/sections/contact-details'
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -21,6 +22,7 @@ export default function ContactPage() {
   return (
     <main className="pt-10 md:pt-12">
       <Contact />
+      <ContactDetails />
     </main>
   )
 }

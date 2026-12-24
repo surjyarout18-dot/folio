@@ -2,12 +2,12 @@
 
 import { useCallback, useState } from 'react'
 import dynamic from 'next/dynamic'
+import Link from 'next/link'
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowDown, ArrowUpRight, Sparkles, Database, BarChart3, Binary } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Sparkles, Database, BarChart3, Binary } from 'lucide-react'
 import { Loader } from '@/components/loader'
 import { CharReveal } from '@/components/reveal'
 import { Magnetic } from '@/components/magnetic'
-import { useSmoothScroll } from '@/components/providers/smooth-scroll'
 import { site } from '@/lib/data'
 
 const HeroScene = dynamic(() => import('./scene'), { ssr: false })
@@ -23,7 +23,6 @@ const floatingPills = [
 export function Hero() {
   const [loaded, setLoaded] = useState(false)
   const reduced = useReducedMotion()
-  const { scrollTo } = useSmoothScroll()
   const onComplete = useCallback(() => setLoaded(true), [])
 
   const fade = (delay: number) => ({
@@ -132,29 +131,31 @@ export function Hero() {
 
             <motion.div className="flex flex-wrap items-center gap-4" {...fade(0.24)}>
               <Magnetic>
-                <motion.button
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.97 }}
-                  transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-                  onClick={() => scrollTo('#work')}
-                  className="group relative flex items-center gap-3 overflow-hidden bg-ivory px-6 py-4 font-display text-xs font-medium uppercase tracking-[0.2em] text-obsidian shadow-[0_0_20px_rgba(255,255,255,0.1)] transition-shadow hover:shadow-[0_0_25px_rgba(255,90,31,0.4)]"
-                >
-                  <span className="absolute inset-0 origin-left scale-x-0 bg-orange transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100" />
-                  <span className="relative font-semibold">Explore my work</span>
-                  <ArrowDown className="relative size-3.5 transition-transform duration-500 group-hover:translate-y-0.5" />
-                </motion.button>
+                <Link href="/work" className="block">
+                  <motion.span
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.97 }}
+                    transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+                    className="group relative flex items-center gap-3 overflow-hidden bg-ivory px-6 py-4 font-display text-xs font-medium uppercase tracking-[0.2em] text-obsidian shadow-[0_0_20px_rgba(255,255,255,0.1)] transition-shadow hover:shadow-[0_0_25px_rgba(255,90,31,0.4)]"
+                  >
+                    <span className="absolute inset-0 origin-left scale-x-0 bg-orange transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100" />
+                    <span className="relative font-semibold">Explore my work</span>
+                    <ArrowRight className="relative size-3.5 transition-transform duration-500 group-hover:translate-x-0.5" />
+                  </motion.span>
+                </Link>
               </Magnetic>
               <Magnetic>
-                <motion.button
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.97 }}
-                  transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-                  onClick={() => scrollTo('#contact')}
-                  className="group flex items-center gap-3 border border-ivory/20 px-6 py-4 font-display text-xs font-medium uppercase tracking-[0.2em] text-ivory backdrop-blur-sm transition-all duration-500 hover:border-orange hover:bg-orange/10 hover:text-orange"
-                >
-                  Let&apos;s connect
-                  <ArrowUpRight className="size-3.5 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </motion.button>
+                <Link href="/contact" className="block">
+                  <motion.span
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.97 }}
+                    transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+                    className="group flex items-center gap-3 border border-ivory/20 px-6 py-4 font-display text-xs font-medium uppercase tracking-[0.2em] text-ivory backdrop-blur-sm transition-all duration-500 hover:border-orange hover:bg-orange/10 hover:text-orange"
+                  >
+                    Let&apos;s connect
+                    <ArrowUpRight className="size-3.5 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </motion.span>
+                </Link>
               </Magnetic>
             </motion.div>
           </div>

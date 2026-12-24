@@ -6,7 +6,6 @@ import { usePathname, useRouter } from 'next/navigation'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { navLinks, site } from '@/lib/data'
-import { useSmoothScroll } from '@/components/providers/smooth-scroll'
 import { Magnetic } from '@/components/magnetic'
 import { cn } from '@/lib/utils'
 
@@ -15,7 +14,6 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
   const router = useRouter()
-  const { scrollTo } = useSmoothScroll()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -37,13 +35,15 @@ export function Nav() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
+  const isActive = (href: string) => {
+    if (href === '/') return pathname === '/'
+    if (href === '/work') return pathname === '/work' || pathname.startsWith('/projects')
+    return pathname === href || pathname.startsWith(`${href}/`)
+  }
+
   const goTo = (href: string) => {
     setOpen(false)
-    if (pathname === '/') {
-      setTimeout(() => scrollTo(href, { offset: 0 }), open ? 500 : 0)
-    } else {
-      router.push('/' + href)
-    }
+    router.push(href)
   }
 
   return (
@@ -79,27 +79,39 @@ export function Nav() {
           </Link>
 
           <div className="hidden items-center gap-8 lg:flex">
-            {navLinks.map((l, i) => (
-              <button
-                key={l.href}
-                onClick={() => goTo(l.href)}
-                className="group relative font-display text-[11px] font-medium uppercase tracking-[0.2em] text-silver transition-colors hover:text-ivory"
-              >
-                <span className="mr-1.5 text-[9px] text-orange/80">0{i + 1}</span>
-                {l.label}
-                <span className="absolute -bottom-1 left-0 h-px w-0 bg-orange transition-all duration-500 group-hover:w-full" />
-              </button>
-            ))}
+            {navLinks.map((l, i) => {
+              const active = isActive(l.href)
+              return (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  aria-current={active ? 'page' : undefined}
+                  className={cn(
+                    'group relative font-display text-[11px] font-medium uppercase tracking-[0.2em] transition-colors',
+                    active ? 'text-ivory' : 'text-silver hover:text-ivory'
+                  )}
+                >
+                  <span className="mr-1.5 text-[9px] text-orange/80">0{i + 1}</span>
+                  {l.label}
+                  <span
+                    className={cn(
+                      'absolute -bottom-1 left-0 h-px bg-orange transition-all duration-500',
+                      active ? 'w-full' : 'w-0 group-hover:w-full'
+                    )}
+                  />
+                </Link>
+              )
+            })}
           </div>
 
           <div className="flex items-center gap-4">
             <Magnetic strength={0.25}>
-              <button
-                onClick={() => goTo('#contact')}
+              <Link
+                href="/contact"
                 className="hidden border border-ivory/15 px-4 py-2 font-display text-[11px] font-medium uppercase tracking-[0.2em] text-ivory transition-colors hover:border-orange hover:text-orange md:block"
               >
                 Let&apos;s Connect
-              </button>
+              </Link>
             </Magnetic>
             <Magnetic strength={0.3}>
               <button
@@ -147,23 +159,31 @@ export function Nav() {
           >
             <div className="mx-auto flex h-full w-full max-w-[1600px] flex-col justify-end px-6 pb-10 pt-28 md:px-10 lg:flex-row lg:items-end lg:justify-between">
               <ul className="flex flex-col gap-1">
-                {navLinks.map((l, i) => (
-                  <li key={l.href} className="overflow-hidden">
-                    <motion.button
-                      onClick={() => goTo(l.href)}
-                      className="group flex items-baseline gap-4 py-1 text-left"
-                      initial={{ y: '110%' }}
-                      animate={{ y: 0 }}
-                      exit={{ y: '110%' }}
-                      transition={{ duration: 0.45, delay: 0.08 + i * 0.04, ease: [0.22, 1, 0.36, 1] }}
-                    >
-                      <span className="font-display text-xs text-orange">0{i + 1}</span>
-                      <span className="display text-[clamp(3rem,9vw,8rem)] text-ivory transition-colors duration-300 group-hover:text-orange">
-                        {l.label}
-                      </span>
-                    </motion.button>
-                  </li>
-                ))}
+                {navLinks.map((l, i) => {
+                  const active = isActive(l.href)
+                  return (
+                    <li key={l.href} className="overflow-hidden">
+                      <motion.button
+                        onClick={() => goTo(l.href)}
+                        className="group flex items-baseline gap-4 py-1 text-left"
+                        initial={{ y: '110%' }}
+                        animate={{ y: 0 }}
+                        exit={{ y: '110%' }}
+                        transition={{ duration: 0.45, delay: 0.08 + i * 0.04, ease: [0.22, 1, 0.36, 1] }}
+                      >
+                        <span className="font-display text-xs text-orange">0{i + 1}</span>
+                        <span
+                          className={cn(
+                            'display text-[clamp(2.6rem,8vw,7rem)] transition-colors duration-300 group-hover:text-orange',
+                            active ? 'text-orange' : 'text-ivory'
+                          )}
+                        >
+                          {l.label}
+                        </span>
+                      </motion.button>
+                    </li>
+                  )
+                })}
               </ul>
 
               <motion.div

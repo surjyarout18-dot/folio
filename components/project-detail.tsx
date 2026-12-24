@@ -22,7 +22,7 @@ export function ProjectDetail({ project, next }: { project: Project; next: Proje
         <header className="relative mx-auto max-w-[1600px] px-6 pb-14 pt-28 md:px-10 md:pt-36">
           <FadeUp>
             <Link
-              href="/#work"
+              href="/work"
               className="group inline-flex items-center gap-2 font-display text-[11px] uppercase tracking-[0.2em] text-silver transition-colors hover:text-orange"
             >
               <ArrowLeft className="size-3.5 transition-transform duration-300 group-hover:-translate-x-1.5" />

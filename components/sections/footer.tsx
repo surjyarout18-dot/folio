@@ -1,7 +1,8 @@
 'use client'
 
+import Link from 'next/link'
 import { ArrowUp } from 'lucide-react'
-import { site } from '@/lib/data'
+import { navLinks, site } from '@/lib/data'
 import { useSmoothScroll } from '@/components/providers/smooth-scroll'
 
 export function Footer() {
@@ -18,7 +19,19 @@ export function Footer() {
             &copy; {new Date().getFullYear()} {site.name}
           </span>
         </div>
-        <p className="eyebrow">Designed &amp; engineered with intent</p>
+
+        <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          {navLinks.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className="font-display text-[10px] uppercase tracking-[0.2em] text-silver transition-colors hover:text-orange"
+            >
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+
         <button
           onClick={() => scrollTo(0)}
           className="group flex items-center gap-2 self-start font-display text-[11px] uppercase tracking-[0.2em] text-silver transition-colors hover:text-orange md:self-auto"

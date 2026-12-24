@@ -49,10 +49,10 @@ export function Projects() {
     <section
       id="work"
       ref={section}
-      className="relative overflow-hidden py-24 lg:flex lg:h-screen lg:flex-col lg:justify-center lg:py-0"
+      className="relative overflow-hidden pb-24 pt-28 lg:flex lg:h-screen lg:flex-col lg:justify-center lg:py-0"
       aria-labelledby="work-heading"
     >
-      <div className="mx-auto w-full max-w-[1600px] px-6 md:px-10 lg:absolute lg:left-1/2 lg:top-8 lg:-translate-x-1/2">
+      <div className="mx-auto w-full max-w-[1600px] px-6 md:px-10 lg:absolute lg:left-1/2 lg:top-24 lg:-translate-x-1/2">
         <SectionHeader index="03" label="Selected Work" right="Six signatures" />
       </div>
 
